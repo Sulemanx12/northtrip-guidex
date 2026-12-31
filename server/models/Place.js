@@ -3,15 +3,26 @@ const mongoose = require('mongoose');
 const placeSchema = new mongoose.Schema(
   {
     name: { type: String, required: true, trim: true },
-    region: { type: String, required: true, trim: true }, // e.g., Hunza, Skardu, Swat
-    category: {
+    destination: {
       type: String,
-      enum: ['Valley', 'Lake', 'Mountain', 'Historical', 'Waterfall'],
+      enum: ['Murree', 'Nathia Gali', 'Naran', 'Kaghan'],
       required: true,
     },
+    type: {
+      type: String,
+      enum: ['stay', 'food'],
+      required: true,
+    },
+    season: {
+      type: String,
+      enum: ['Winter Snow', 'Summer Peak', 'Off-Season'],
+      default: 'Winter Snow',
+    },
     description: { type: String, required: true },
-    bestTimeToVisit: { type: String, default: 'May - September' },
     imageUrl: { type: String, default: '' },
+    mapsUrl: { type: String, default: '' },
+    medianPricePkr: { type: Number, default: 0, min: 0 },
+    reportCount: { type: Number, default: 0, min: 0 },
     createdBy: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
   },
   { timestamps: true }
